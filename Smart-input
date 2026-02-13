@@ -1,0 +1,44 @@
+# Smart Input Program
+# Assignment Date: 12/02/2026
+
+def categorize_age(age):
+    if age < 13:
+        return "Child"
+    elif 13 <= age <= 19:
+        return "Teenager"
+    elif 20 <= age <= 59:
+        return "Adult"
+    else:
+        return "Senior"
+
+def main():
+    print("----- Welcome to Smart Input Program -----")
+
+    # Taking user input
+    name = input("Enter your name: ").strip()
+    
+    # Age validation
+    while True:
+        try:
+            age = int(input("Enter your age: "))
+            if age <= 0:
+                print("Please enter a valid positive age.")
+                continue
+            break
+        except ValueError:
+            print("Invalid input! Please enter a numeric value.")
+
+    hobby = input("Enter your hobby: ").strip()
+
+    # Categorizing age
+    category = categorize_age(age)
+
+    # Personalized message
+    print("\n----- Personalized Message -----")
+    print(f"Hello {name}! 👋")
+    print(f"You are categorized as an {category}.")
+    print(f"It's wonderful that you enjoy {hobby}. Keep pursuing your passion!")
+    print("Have a great day! 😊")
+
+if __name__ == "__main__":
+    main()
